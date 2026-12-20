@@ -1,0 +1,28 @@
+# Signing keys and packaged builds (never commit a .pem)
+*.pem
+*.crx
+*.xpi
+*.zip
+web-ext-artifacts/
+
+# Secrets and local config
+.env
+.env.*
+
+# Logs, temp and backup files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Tooling and editors
+.claude/
+.vscode/
+.idea/
+node_modules/
+.pnpm-store/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
