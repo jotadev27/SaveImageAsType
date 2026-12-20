@@ -168,6 +168,7 @@ function grabFromPage(src) {
       const resp = await fetch(src, { credentials: 'include' });
       if (resp.ok) {
         const blob = await resp.blob();
+        if (blob.size > 256 * 1024 * 1024) return { error: 'The image is too large (over 256 MB).' };
         if (blob.size > 0) return { dataUrl: await toDataURL(blob) };
       }
     } catch (_) { /* try the next way */ }
