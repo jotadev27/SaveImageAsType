@@ -209,7 +209,7 @@ async function handleSave(info, tab, format) {
 }
 
 function sanitizePathPart(s) {
-  return s.replace(/[<>:"|?*\u0000-\u001f]/g, '_').replace(/^\.+$/, '').trim();
+  return s.replace(/[<>:"|?*\u0000-\u001f]/g, '_').trim().replace(/^\.+$/, '').replace(/[. ]+$/, '');
 }
 
 function setBadge(tabId, text, color, clearAfter) {
