@@ -70,17 +70,32 @@ async function ensureOffscreen() {
   await creating;
 }
 
+// The hidden converter page is closed after 2 idle minutes (the blob: URL it created must stay
+// alive until the download has started, so it is never closed right after a job).
+let idleTimer = null;
+function scheduleOffscreenClose() {
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => chrome.offscreen.closeDocument().catch(() => {}), 2 * 60 * 1000);
+}
+
 async function convert(job) {
   if (!HAS_OFFSCREEN) return runJob(job);
-  await ensureOffscreen();
-  const res = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'convert', ...job });
-  if (!res) throw new Error('The converter did not answer.');
-  return res;
+  clearTimeout(idleTimer);
+  try {
+    await ensureOffscreen();
+    const res = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'convert', ...job });
+    if (!res) throw new Error('The converter did not answer.');
+    return res;
+  } finally {
+    scheduleOffscreenClose();
+  }
 }
 
 async function toDataUrl(blobUrl) {
   if (!HAS_OFFSCREEN) return blobUrlToDataUrl(blobUrl);
+  clearTimeout(idleTimer);
   const res = await chrome.runtime.sendMessage({ target: 'offscreen', type: 'dataUrl', url: blobUrl });
+  scheduleOffscreenClose();
   return res && res.dataUrl;
 }
 
