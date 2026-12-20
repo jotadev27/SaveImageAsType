@@ -16,7 +16,6 @@ web-ext-artifacts/
 *.swp
 
 # Tooling and editors
-.claude/
 .vscode/
 .idea/
 node_modules/
