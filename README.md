@@ -26,11 +26,11 @@
 | 💎 **Best quality** | Lossless WebP, JPG at 100%, original bytes kept when no conversion is needed |
 | 🔒 **Private** | No telemetry, no analytics, no remote code. Settings never leave your browser |
 | 🌐 **Works everywhere** | Google Images, `blob:` images, sites with hotlink protection, images behind a login |
-| 📴 **Offline** | Every encoder is in this repo: no CDN, no downloads, no dependencies |
+| 📴 **Offline** | Needs no server: the GIF, BMP, ICO, TIFF, PDF and SVG encoders live in this repo, the rest use your browser's own |
 
 ## 🚀 Install
 
-Works on **Chrome, Brave, Edge, Opera, Vivaldi** and **Firefox** (beta).
+Tested on **Brave**. Chrome, Edge and other **Chromium 121+** browsers use the same engine. **Firefox 142+** is supported but still in beta.
 
 **1. Get the code**
 
@@ -52,6 +52,8 @@ git clone https://github.com/jotadev27/SaveImageAsType.git
 1. Right-click an image.
 2. Choose **Save image as... → Save as PNG** (or any format).
 3. The file appears in your Downloads folder.
+
+Animated GIF/WebP images are converted as their first frame (use *Save original* to keep the animation).
 
 The toolbar icon shows the status: **…** working, **✓** saved, **!** failed (a notification explains why).
 
