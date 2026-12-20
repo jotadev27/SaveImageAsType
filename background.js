@@ -87,7 +87,27 @@ async function toDataUrl(blobUrl) {
 // ---------- Referer: some sites refuse images requested without one ----------
 
 let ruleCounter = 1;
-async function withReferer(srcUrl, pageUrl, fn) {
+
+// If the worker was killed in the middle of a job, its temporary rule would linger: remove leftovers.
+async function clearStaleRules() {
+  try {
+    if (!api.declarativeNetRequest) return;
+    const rules = await api.declarativeNetRequest.getSessionRules();
+    const ids = rules.filter((r) => r.id >= 1000).map((r) => r.id);
+    if (ids.length) await api.declarativeNetRequest.updateSessionRules({ removeRuleIds: ids });
+  } catch (_) { /* nothing to clean */ }
+}
+clearStaleRules();
+
+// One job at a time, so two saves from the same host can never mix up their Referer rules.
+let refererQueue = Promise.resolve();
+function withReferer(srcUrl, pageUrl, fn) {
+  const run = refererQueue.then(() => withRefererNow(srcUrl, pageUrl, fn));
+  refererQueue = run.catch(() => {});
+  return run;
+}
+
+async function withRefererNow(srcUrl, pageUrl, fn) {
   let ruleId = null;
   try {
     const src = new URL(srcUrl);
