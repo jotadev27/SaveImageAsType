@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Save Image As Type — Settings</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon48.png" alt="" width="40" height="40">
+    <div>
+      <h1>Save Image As Type</h1>
+      <p class="sub">100% local · no telemetry · no servers · no tracking</p>
+    </div>
+  </header>
+
+  <section id="permBox" class="warn" hidden>
+    <h2>Site access needed</h2>
+    <p class="hint">Your browser has not granted access to websites yet, so images can't be downloaded.</p>
+    <button id="grant">Allow access to all sites</button>
+  </section>
+
+  <section>
+    <h2>Formats in the menu</h2>
+    <p class="hint">Right-click any image → <b>Save image as...</b></p>
+    <div id="formats" class="grid"></div>
+    <label class="row"><input type="checkbox" id="showOriginal"> Show <b>“Save original (no conversion)”</b></label>
+  </section>
+
+  <section>
+    <h2>Quality</h2>
+    <label class="row slider">
+      <span>JPG / WebP quality</span>
+      <input type="range" id="quality" min="50" max="100" step="1">
+      <output id="qualityOut"></output>
+    </label>
+    <p class="hint">100 = best: JPG at 100%, WebP <b>lossless</b>. PNG, GIF, BMP, TIFF, ICO, SVG and PDF never add extra loss.</p>
+    <label class="row"><input type="checkbox" id="keepOriginalWhenSame"> If the image is already in the chosen format, save the original file (no re-encoding)</label>
+    <label class="row"><input type="checkbox" id="gifDither"> Dithering when converting to 256-color GIF</label>
+    <label class="row"><span>Background for transparent areas in JPG</span> <input type="color" id="jpgBackground"></label>
+  </section>
+
+  <section>
+    <h2>Download</h2>
+    <label class="row"><input type="checkbox" id="saveAs"> Ask where to save each file</label>
+    <label class="row"><span>Subfolder inside Downloads</span> <input type="text" id="subfolder" placeholder="(none)"></label>
+  </section>
+
+  <section class="privacy">
+    <h2>Privacy</h2>
+    <ul>
+      <li>No analytics, telemetry, ads or remote servers.</li>
+      <li>The only connection made is downloading the image you right-click, just like the browser does.</li>
+      <li>All conversion happens on your device (the browser's own canvas and hand-written encoders).</li>
+      <li>Settings stay in this browser only (never synced).</li>
+    </ul>
+  </section>
+
+  <p id="status" class="status" aria-live="polite"></p>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

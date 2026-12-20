@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f5fb; --card: #ffffff; --text: #1b1830; --muted: #6b6785; --accent: #6b46ff; --border: #e4e1f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14121f; --card: #1d1a2c; --text: #ece9fb; --muted: #a09bbd; --border: #2f2b45; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+header { display: flex; gap: 14px; align-items: center; margin-bottom: 20px; }
+h1 { font-size: 22px; margin: 0; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.hint { color: var(--muted); font-size: 13px; margin: 6px 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.chip { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-weight: 600; }
+.chip:has(input:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.row { display: flex; align-items: center; gap: 10px; margin: 8px 0; cursor: pointer; }
+.row input[type="text"] { flex: 1; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: inherit; }
+.slider input { flex: 1; }
+.slider output { min-width: 3ch; font-weight: 700; text-align: right; }
+input[type="checkbox"], input[type="range"] { accent-color: var(--accent); }
+.privacy ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 13px; }
+.status { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff;
+  padding: 6px 14px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .2s; }
+.status.show { opacity: 1; }
+.warn { border-color: #f59e0b; }
+button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+[hidden] { display: none !important; }
