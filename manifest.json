@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Save Image As Type (Local)",
+  "short_name": "Save Image As",
+  "version": "2.0",
+  "description": "Save any image as JPG, JPEG, PNG, WebP, GIF, BMP, ICO, TIFF, SVG or PDF. 100% local: no telemetry, no servers, no tracking.",
+  "minimum_chrome_version": "121",
+  "permissions": [
+    "contextMenus",
+    "downloads",
+    "offscreen",
+    "storage",
+    "scripting",
+    "activeTab",
+    "notifications",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Save Image As Type — settings",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https: http: data: blob: file:"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "save-image-as-type@local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
